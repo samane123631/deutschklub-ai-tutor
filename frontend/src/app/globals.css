@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -24,6 +25,7 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
 /* Improve placeholder readability on internal pages */
 input::placeholder,
 textarea::placeholder {
@@ -38,8 +40,22 @@ textarea::placeholder {
     opacity: 1 !important;
   }
 }
+
+/* Default: white input background, black typed text */
 input,
 textarea,
 select {
   color: #000000 !important;
+  caret-color: #000000;
+}
+
+/* Dark pages: white typed text */
+.bg-slate-950 input,
+.bg-slate-950 textarea,
+.bg-slate-950 select,
+.bg-slate-900 input,
+.bg-slate-900 textarea,
+.bg-slate-900 select {
+  color: #ffffff !important;
+  caret-color: #ffffff;
 }

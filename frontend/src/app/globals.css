@@ -24,3 +24,17 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/* Improve placeholder readability on internal pages */
+input::placeholder,
+textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 768px) {
+  input::placeholder,
+  textarea::placeholder {
+    color: #475569 !important;
+    opacity: 1 !important;
+  }
+}

@@ -38,3 +38,8 @@ textarea::placeholder {
     opacity: 1 !important;
   }
 }
+input,
+textarea,
+select {
+  color: #000000 !important;
+}

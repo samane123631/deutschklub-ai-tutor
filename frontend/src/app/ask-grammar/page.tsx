@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
@@ -17,7 +17,7 @@ type GrammarResult = {
   examples: Example[];
 };
 
-export default function GrammarAssistantPage() {
+function GrammarAssistantContent() {
   const searchParams = useSearchParams();
   const selectedLevel = searchParams.get("level");
 
@@ -200,5 +200,13 @@ export default function GrammarAssistantPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function GrammarAssistantPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f7f8fc]" />}>
+      <GrammarAssistantContent />
+    </Suspense>
   );
 }

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
@@ -19,7 +19,7 @@ type Comparison = {
 
 const levels = ["A1", "A2", "B1", "B2", "C1"];
 
-export default function CompareWordsPage() {
+function CompareWordsContent() {
   const searchParams = useSearchParams();
   const selectedLevel = searchParams.get("level");
 
@@ -254,5 +254,13 @@ export default function CompareWordsPage() {
         )}
       </div>
     </main>
+  );
+}
+
+export default function CompareWordsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>
+      <CompareWordsContent />
+    </Suspense>
   );
 }

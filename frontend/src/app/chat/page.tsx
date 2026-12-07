@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
@@ -10,7 +10,7 @@ type Message = {
   content: string;
 };
 
-export default function ChatPage() {
+function ChatContent() {
   const searchParams = useSearchParams();
 
   const selectedLevel = searchParams.get("level");
@@ -169,5 +169,13 @@ export default function ChatPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function ChatPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f7f8fc]" />}>
+      <ChatContent />
+    </Suspense>
   );
 }

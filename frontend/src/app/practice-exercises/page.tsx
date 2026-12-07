@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
@@ -35,7 +35,7 @@ const topics = [
   "Eigene Thema",
 ];
 
-export default function PracticeExercisesPage() {
+function PracticeExercisesContent() {
   const searchParams = useSearchParams();
   const selectedLevel = searchParams.get("level");
 
@@ -401,5 +401,13 @@ ${userAnswer}
 
       </div>
     </main>
+  );
+}
+
+export default function PracticeExercisesPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>
+      <PracticeExercisesContent />
+    </Suspense>
   );
 }

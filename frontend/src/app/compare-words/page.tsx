@@ -13,7 +13,7 @@ type Comparison = {
   differences: string[];
   examples: {
     german: string;
-    translation: string;
+    persian: string;
   }[];
 };
 
@@ -243,7 +243,7 @@ function CompareWordsContent() {
                       </p>
 
                       <p className="mt-2 text-sm leading-6 text-slate-400">
-                        {example.translation}
+                        {example.persian}
                       </p>
                     </div>
                   ))}
